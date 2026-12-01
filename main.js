@@ -1,14 +1,14 @@
 let classes = [
-    {name: "HCDD 340", days: "MWF", time: "4:30 PM"}, 
-    {name: "HCDD 411", days: "MWF", time: "10:00 AM"},
-    {name: "HCDD 412", days: "TR", time: "1:30 PM"},
-    {name: "HCDD 264", days: "MWF", time: "11:15 AM"},
-    {name: "HCDD 364", days: "TR", time: "9:00 AM"},
-    {name: "IST 210", days: "MWF", time: "12:20 PM"},
-    {name: "IST 220", days: "TR", time: "10:35 AM"},
-    {name: "ENGL 202C", days: "MWF", time: "2:30 PM"},
-    {name: "MATH 110", days: "TR", time: "3:00 PM"},
-    {name: "PSYCH 100", days: "MWF", time: "9:05 AM"}
+    {name: "HCDD 340", days: "MWF", time: "4:30 PM", term: "Fall"}, 
+    {name: "HCDD 411", days: "MWF", time: "10:00 AM", term: "Fall"},
+    {name: "HCDD 412", days: "TR", time: "1:30 PM", term: "Fall"},
+    {name: "HCDD 264", days: "MWF", time: "11:15 AM", term: "Fall"},
+    {name: "HCDD 364", days: "TR", time: "9:00 AM", term: "Spring"},
+    {name: "IST 210", days: "MWF", time: "12:20 PM", term: "Spring"},
+    {name: "IST 220", days: "TR", time: "10:35 AM", term: "Spring"},
+    {name: "ENGL 202C", days: "MWF", time: "2:30 PM", term: "Summer"},
+    {name: "MATH 110", days: "TR", time: "3:00 PM", term: "Summer"},
+    {name: "PSYCH 100", days: "MWF", time: "9:05 AM", term: "Summer"}
 ];
 
 let enrolledClasses = JSON.parse(localStorage.getItem("enrolledClasses")) || [];
@@ -23,13 +23,15 @@ const searchClass = (event) => {
 
     const className = input.value.trim().toLowerCase();
 
+    const selectedTerm = document.querySelector("#term").value;
+
     const list = document.querySelector("section ul");
     
     list.textContent = "";
 
     for (let i = 0; i < classes.length; i++) {
      
-        if(classes[i].name.toLowerCase().includes(className)){
+        if(classes[i].name.toLowerCase().includes(className) && classes[i].term.toLowerCase() === selectedTerm){
             
             addAListItem(classes[i].name);
 
@@ -79,6 +81,7 @@ const addClass = (className) => {
         enrolledClasses.push(className);
         localStorage.setItem("enrolledClasses", JSON.stringify(enrolledClasses));
     }
+
 };
 
 const search = document.querySelector("#class-search");
@@ -88,6 +91,9 @@ if(search){
 
     const list = document.querySelector("section ul");
     list.textContent = "";
+
+    const selectedTerm = document.querySelector("#term");
+    selectedTerm.addEventListener("change", searchClass);
 
     for(let i = 0; i < classes.length; i++){
         
@@ -220,6 +226,25 @@ if(swap){
     }
 }
 
+const dropLink = document.querySelector("#drop-link");
+const swapLink = document.querySelector("#swap-link");
+const editLink = document.querySelector("#edit-link");
+
+if(dropLink && swapLink && editLink){
+
+    dropLink.addEventListener("click", () => {
+        localStorage.setItem("action", "drop");
+    });
+
+    swapLink.addEventListener("click", () => {
+        localStorage.setItem("action", "swap");
+    });
+
+    editLink.addEventListener("click", () => {
+        localStorage.setItem("action", "edit");
+    });
+}
+
 //hides drop/ swap until option is selected
 const classAction = document.querySelector("#class-action");
 const enrolledList = document.querySelector("#enrolled-list");
@@ -229,6 +254,18 @@ if(classAction && enrolledList && swapAction){
 
     enrolledList.hidden = true;
     swapAction.hidden = true;
+
+    const action = localStorage.getItem("action");
+
+    if(action){
+
+        classAction.value = action;
+
+        enrolledList.hidden = action !== "drop";
+        swapAction.hidden = action !== "swap";
+
+        localStorage.removeItem("action");
+    }
 
     classAction.addEventListener("change", () => {
 
