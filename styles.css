@@ -19,6 +19,7 @@ body {
 .site-header {
   background: var(--primary-color);
   border-bottom: 1px solid #d7d7d4;
+  color: white;
 }
 
 .utility-bar,
@@ -192,8 +193,9 @@ body {
   padding: 14px;
 }
 
-@media (max-width: 760px) {
-  .primary-nav {
+
+@media (max-width: 1024px) {
+    .primary-nav {
     justify-content: flex-start;
     overflow-x: auto;
     padding: 6px 16px;
@@ -220,7 +222,7 @@ body {
 
   .quick-links {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns:1fr;
     gap: 12px;
   }
 
