@@ -125,7 +125,7 @@ const deleteAListItem = (text) => {
 
 
     listBtn.addEventListener("click", () => {
-
+        
         let updateEnrolled = [];
 
         for(let i = 0; i < enrolledClasses.length; i++){
