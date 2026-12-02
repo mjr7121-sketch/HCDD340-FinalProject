@@ -1,14 +1,14 @@
 let classes = [
-    {name: "HCDD 340", days: "MWF", time: "4:30 PM", term: "Fall"}, 
-    {name: "HCDD 411", days: "MWF", time: "10:00 AM", term: "Fall"},
-    {name: "HCDD 412", days: "TR", time: "1:30 PM", term: "Fall"},
-    {name: "HCDD 264", days: "MWF", time: "11:15 AM", term: "Fall"},
-    {name: "HCDD 364", days: "TR", time: "9:00 AM", term: "Spring"},
-    {name: "IST 210", days: "MWF", time: "12:20 PM", term: "Spring"},
-    {name: "IST 220", days: "TR", time: "10:35 AM", term: "Spring"},
-    {name: "ENGL 202C", days: "MWF", time: "2:30 PM", term: "Summer"},
-    {name: "MATH 110", days: "TR", time: "3:00 PM", term: "Summer"},
-    {name: "PSYCH 100", days: "MWF", time: "9:05 AM", term: "Summer"}
+    {name: "HCDD 340", days: "MWF", time: "4:30 PM", term: "Fall", labs: null}, 
+    {name: "HCDD 411", days: "MWF", time: "10:00 AM", term: "Fall", labs: null},
+    {name: "HCDD 412", days: "TR", time: "1:30 PM", term: "Fall", labs: null},
+    {name: "HCDD 264", days: "MWF", time: "11:15 AM", term: "Fall", labs: null},
+    {name: "HCDD 364", days: "TR", time: "9:00 AM", term: "Spring", labs: null},
+    {name: "IST 210", days: "MWF", time: "12:20 PM", term: "Spring", labs: null},
+    {name: "IST 220", days: "TR", time: "10:35 AM", term: "Spring", labs: null},
+    {name: "ENGL 202C", days: "MWF", time: "2:30 PM", term: "Summer", labs: null},
+    {name: "MATH 110", days: "TR", time: "3:00 PM", term: "Summer", labs: ["001 - Monday 9:00 AM", "002 - Wednesday 2:30 PM"]},
+    {name: "PSYCH 100", days: "MWF", time: "9:05 AM", term: "Summer", labs: ["001 - Tuesday 9:00 AM", "002 - Thursday 2:30 PM"]}
 ];
 
 let enrolledClasses = JSON.parse(localStorage.getItem("enrolledClasses")) || [];
@@ -226,6 +226,59 @@ if(swap){
     }
 }
 
+// edit a course
+const edit = document.querySelector("#edit-action");
+
+    if(edit){
+
+        for(let i = 0; i < classes.length; i++){
+            
+            if(enrolledClasses.includes(classes[i].name) && classes[i].labs !== null){
+
+            const list = document.querySelector("#edit-action");
+            const listItem = document.createElement("li");
+            const listText = document.createElement("span");
+            const listBtn = document.createElement("button");
+            const selectedLab = document.createElement("select");
+
+            for (let j = 0; j < classes[i].labs.length; j++) {
+                
+                const option = document.createElement("option");
+
+                option.value = classes[i].labs[j];
+                option.textContent = classes[i].labs[j];
+
+                selectedLab.appendChild(option);   
+            }
+
+            const savedLab = localStorage.getItem(classes[i].name + "lab");
+
+                if(savedLab){
+                    selectedLab.value = savedLab;
+                }
+
+            listText.textContent = classes[i].name;
+            listBtn.textContent = "Update Section";
+            listBtn.setAttribute("class", "tufte-button primary");
+
+            listItem.appendChild(listText);
+            listItem.appendChild(selectedLab);
+            listItem.appendChild(listBtn);
+            list.appendChild(listItem);
+
+            listBtn.addEventListener("click", () => {
+
+            localStorage.setItem(classes[i].name + "lab", selectedLab.value);
+
+            listBtn.textContent = "Saved";
+
+            });
+        }
+        }
+    }
+
+
+//saves drop or swap or edit selection 
 const dropLink = document.querySelector("#drop-link");
 const swapLink = document.querySelector("#swap-link");
 const editLink = document.querySelector("#edit-link");
@@ -245,15 +298,17 @@ if(dropLink && swapLink && editLink){
     });
 }
 
-//hides drop/ swap until option is selected
+//hides drop/ swap/ edit until option is selected
 const classAction = document.querySelector("#class-action");
 const enrolledList = document.querySelector("#enrolled-list");
 const swapAction = document.querySelector("#swap-section");
+const editAction = document.querySelector("#edit-section");
 
-if(classAction && enrolledList && swapAction){
+if(classAction && enrolledList && swapAction && editAction){
 
     enrolledList.hidden = true;
     swapAction.hidden = true;
+    editAction.hidden = true;
 
     const action = localStorage.getItem("action");
 
@@ -263,6 +318,7 @@ if(classAction && enrolledList && swapAction){
 
         enrolledList.hidden = action !== "drop";
         swapAction.hidden = action !== "swap";
+        editAction.hidden = action !== "edit";
 
         localStorage.removeItem("action");
     }
@@ -271,6 +327,7 @@ if(classAction && enrolledList && swapAction){
 
         enrolledList.hidden = classAction.value !== "drop";
         swapAction.hidden = classAction.value !== "swap";
+        editAction.hidden = classAction.value !== "edit";
     });
 }
 
@@ -289,6 +346,18 @@ if(schedule){
             const listItem = document.createElement("li");
 
             listItem.textContent = classes[i].name + "\n" + classes[i].days + " " +  classes[i].time;
+
+            if(classes[i].labs !== null){
+
+                 const savedLab = localStorage.getItem(classes[i].name + "lab");
+
+                if(savedLab){
+                    listItem.textContent += "\nLab: " + savedLab;
+                }
+                else{
+                    listItem.textContent += "\nLab: " + classes[i].labs[0];
+                }
+            }
 
             listItem.style.whiteSpace = "pre-line";
 
