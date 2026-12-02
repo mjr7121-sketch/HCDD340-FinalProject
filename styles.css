@@ -22,35 +22,11 @@ body {
   color: white;
 }
 
-.utility-bar,
-.utility-icons,
 .primary-nav {
   display: flex;
   align-items: center;
-}
-
-.utility-bar {
-  min-height: 42px;
-  justify-content: flex-start;
-  padding: 0 4.5%;
-  border-bottom: 1px solid #dededb;
-}
-
-.utility-icons {
-  gap: 18px;
-  color: white;
-  font-size: 23px;
-  line-height: 1;
-}
-
-.utility-icons:last-child {
-  justify-content: flex-end;
-  margin-left: auto;
-}
-
-.primary-nav {
   min-height: 58px;
-  padding: 0 3%;
+  padding: 0 1%;
 }
 
 .primary-nav > a:not(.notification) {
@@ -67,17 +43,20 @@ body {
   border-right: 1px solid #dededb;
 }
 
-.primary-nav a:first-child {
-  padding-left: 0;
-}
 
 .primary-nav .notification {
   display: flex;
-  flex: 0 0 52px;
-  justify-content: flex-end;
-  padding-right: 0;
+  flex: 0 0 auto;
+  justify-content: center;
+  padding: 9px 18px;
   border-right: 0;
   font-size: 22px;
+}
+
+.primary-nav > span {
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
 }
 
 .notification svg {
@@ -88,6 +67,10 @@ body {
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.7;
+}
+
+.primary-nav > span:first-child {
+  padding-left: 0;
 }
 
 .dashboard {
