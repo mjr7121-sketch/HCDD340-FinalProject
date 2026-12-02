@@ -27,40 +27,56 @@
 
     <main class="dashboard" aria-label="Student dashboard">
       <nav class="quick-links" aria-label="Academic tools">
+        
         <details class="manage-classes">
-          <summary>Manage classes</summary>
-              <details class="edit-classes">
-        <summary>Find Classes</summary>
+          <summary>Find classes</summary>
 
         <a href="search.html" id="fall-link">Fall</a>
         <a href="search.html" id="spring-link">Spring</a>
         <a href="search.html" id="summer-link">Summer</a>
 
-</details>
-      <details class="edit-classes">
+        </details>
+        <details class="manage-classes">
         <summary>Edit Classes</summary>
 
         <a href="edit.html" id="drop-link">Drop</a>
         <a href="edit.html" id="swap-link">Swap</a>
         <a href="edit.html" id="edit-link">Edit</a>
 
-</details>
         </details>
+
         <div class="quick-link-list">
           <a href="#degree-planning">Degree Planning</a>
           <a href="#transfer">Transfer</a>
           <a href="#academic-records">Academic Records</a>
         </div>
+
+        <div class="quick-link-list">
+          <h2>Quick Links</h2>
+
+          <a href="https://canvas.psu.edu/">Canvas</a>
+          <a href="https://sites.psu.edu/starfishinfo/">Starfish</a>
+        </div>
       </nav>
 
-      <section class="panel enrollment-panel" aria-label="Enrollment and final exams">
-        <div class="panel-section enrollment">
-          <h1>Enrollment</h1>
-        </div>
-        <div class="panel-section final-exams">
-          <h2>Final Exams</h2>
-        </div>
-      </section>
+  <section class="panel enrollment-panel" aria-label="Enrollment and grades">
+
+    <div class="panel-section enrollment">
+
+        <h2>Enrollment Appointment</h2>
+
+        <h2>Shopping Cart Appointment</h2>
+
+        <h2>Final Exams</h2>
+        <ul id="exam-list"></ul>
+    </div>
+
+    <div class="panel-section final-exams">
+        <h2>Grades</h2>
+        <ul id="grades-list"></ul>
+    </div>
+
+</section>
 
       <section class="panel schedule-panel" aria-labelledby="schedule-title">
         <h2 id="schedule-title">Schedule</h2>
