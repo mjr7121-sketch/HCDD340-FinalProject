@@ -361,3 +361,74 @@ body {
   border-radius: 4px;
   line-height: 1.6;
 }
+
+/*Find classes page*/
+.class-page {
+  padding: 28px 5.5%;
+}
+
+.class-page h1 {
+  background: var(--primary-color);
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 12px 30px 12px 12px;
+  margin: 0 0 20px;
+  width: fit-content;
+  max-width: 100%;
+  clip-path: polygon(
+    0 0,
+    95% 0,
+    90% 100%,
+    0 100%,
+    0 0,
+    97% 0,
+    98% 0,
+    93% 100%,
+    92% 100%,
+    97% 0
+  );
+}
+
+.class-page h2 {
+  color: var(--primary-color);
+}
+
+.class-page input,
+.class-page select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.class-page button {
+  background: var(--primary-color);
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.class-page button:disabled {
+  background: #ddd;
+  color: #666;
+  cursor: default;
+}
+
+.class-page ul {
+  list-style: none;
+  padding: 0;
+}
+
+.class-page li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  box-shadow: 2px 4px 8px #ccc;
+}

@@ -97,7 +97,9 @@ if(search){
 
     for(let i = 0; i < classes.length; i++){
         
-        addAListItem(classes[i].name);
+        if(classes[i].term.toLowerCase() === selectedTerm.value){
+            addAListItem(classes[i].name);
+        }
     }
 }
 
@@ -382,6 +384,11 @@ if(classAction && enrolledList && swapAction && editAction){
     }
 
     classAction.addEventListener("change", () => {
+
+        displayDropClasses();
+        displayNewClasses();
+        displaySwapClasses();
+        displayEditClasses();
 
         enrolledList.hidden = classAction.value !== "drop";
         swapAction.hidden = classAction.value !== "swap";
