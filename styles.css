@@ -284,8 +284,8 @@ body {
 .course-grade {
   font-weight: bold;
   color: var(--primary-color);
-  width: 60px;
-  text-align: center;
+  width: 30px;
+  text-align: left;
 }
 
 @media (max-width: 1024px) {
@@ -491,18 +491,28 @@ body {
   height: calc(var(--hour) * 10);
   border-left: 1px solid #eee;
 }
-
 .cal-class {
   position: absolute;
   left: 2px;
   right: 2px;
-  padding: 2px 4px;
+  padding: 3px 5px;
   overflow: hidden;
-  background: #e3eff8;
-  border-left: 3px solid var(--primary-color);
-  border-radius: 3px;
-  color: var(--primary-color);
+  background: #e4f1fb;
+  color: #0b5a8a;
+  border-radius: 6px;
   font-size: 11px;
   font-weight: 600;
   line-height: 1.2;
 }
+
+.schedule-panel li {
+  border-left: 0;
+  border-radius: 8px;
+  background: #e4f1fb;
+}
+
+.cal-color-0 { background: #e4f1fb; color: #0b5a8a; }
+.cal-color-1 { background: #fff1e3; color: #8a3b0c; }
+.cal-color-2 { background: #e6f5ea; color: #1b6332; }
+.cal-color-3 { background: #f1ebff; color: #5a2ca0; }
+.cal-color-4 { background: #fdeaf0; color: #9b1c47; }

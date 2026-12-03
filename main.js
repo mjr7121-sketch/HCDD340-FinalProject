@@ -463,6 +463,62 @@ if(schedule){
     schedule.appendChild(list);
 }
 
+// weekly calendar on the home page
+const calendar = document.querySelector(".week-calendar");
+
+//turns "4:30 PM" into 16.5
+const timeToHours = (time) => {
+    const parts = time.split(" ");
+    const hourMinute = parts[0].split(":");
+    let hours = Number(hourMinute[0]) % 12;
+
+    if(parts[1] === "PM"){
+        hours += 12;
+    }
+
+    return hours + Number(hourMinute[1]) / 60;
+};
+
+if(calendar){
+
+    const startHour = 8;       //top of the calendar
+    const hourHeight = 36;     //matches --hour in styles.css
+    const classLength = 50;    //minutes
+
+    const calTerm = localStorage.getItem("term") || "fall";
+    document.querySelector("#cal-term").textContent =
+        calTerm.charAt(0).toUpperCase() + calTerm.slice(1) + " classes";
+
+    let colorNumber = 0;
+
+    for(let i = 0; i < classes.length; i++){
+
+        if(enrolledClasses.includes(classes[i].name) && classes[i].term.toLowerCase() === calTerm){
+
+            const start = timeToHours(classes[i].time);
+            const days = classes[i].days.split("");
+            const color = "cal-color-" + (colorNumber % 5);
+            colorNumber++;
+
+            for(let j = 0; j < days.length; j++){
+
+                const dayColumn = calendar.querySelector('.cal-day[data-day="' + days[j] + '"]');
+
+                if(dayColumn){
+                    const block = document.createElement("div");
+                    block.classList.add("cal-class", color);
+                    block.style.top = ((start - startHour) * hourHeight) + "px";
+                    block.style.height = (classLength / 60 * hourHeight) + "px";
+                    block.textContent = classes[i].name;
+                    block.title = classes[i].name + " · " + classes[i].days + " " + classes[i].time;
+                    dayColumn.appendChild(block);
+                }
+            }
+        }
+    }
+}
+
+
 //display final exams on home page 
 
 const finalExams = document.querySelector("#exam-list");
