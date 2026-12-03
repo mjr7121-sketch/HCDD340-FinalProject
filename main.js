@@ -144,18 +144,36 @@ const deleteAListItem = (text) => {
 
 const enrolled = document.querySelector("#enrolled-list");
 
-if(enrolled){
-    for(let i = 0; i < enrolledClasses.length; i++){
-        deleteAListItem(enrolledClasses[i]);
+const displayDropClasses = () => {
+
+    const selectedTerm = document.querySelector("#term").value;
+
+    enrolled.textContent = "";
+
+    for(let i = 0; i < classes.length; i++){
+        if(enrolledClasses.includes(classes[i].name) && classes[i].term.toLowerCase() === selectedTerm){
+
+            deleteAListItem(classes[i].name);
+        }
     }
+}
+
+if(enrolled){
+    displayDropClasses();
 }
 
 //swap a course
 const newClass = document.querySelector("#new-class");
 
-    if(newClass){
+    const displayNewClasses = () => {
+
+        const selectedTerm = document.querySelector("#term").value;
+
+        newClass.textContent = "";
 
         for(let i = 0; i < classes.length; i++){
+             
+            if(classes[i].term.toLowerCase() === selectedTerm){
 
             const option = document.createElement("option");
 
@@ -163,7 +181,13 @@ const newClass = document.querySelector("#new-class");
             option.textContent = classes[i].name;
 
             newClass.appendChild(option);
+
+            }
         }
+    }
+
+    if(newClass){
+        displayNewClasses();
     }
 
 const swapAItem = (text) => {
@@ -220,20 +244,36 @@ const swapAClass = (previousClass, newClass) => {
 
 const swap = document.querySelector("#swap-action");
 
-if(swap){
-    for(let i = 0; i < enrolledClasses.length; i++){
-        swapAItem(enrolledClasses[i]);
+const displaySwapClasses = () => {
+
+    const selectedTerm = document.querySelector("#term").value;
+    swap.textContent = "";
+
+    for(let i = 0; i < classes.length; i++){
+
+        if(enrolledClasses.includes(classes[i].name) && classes[i].term.toLowerCase() === selectedTerm){
+        
+            swapAItem(classes[i].name);
+        }
     }
+}
+
+if(swap){
+    displaySwapClasses();
 }
 
 // edit a course
 const edit = document.querySelector("#edit-action");
 
-    if(edit){
+
+const displayEditClasses = () => {
+
+        const selectedTerm = document.querySelector("#term").value;
+        edit.textContent = "";
 
         for(let i = 0; i < classes.length; i++){
             
-            if(enrolledClasses.includes(classes[i].name) && classes[i].labs !== null){
+            if(enrolledClasses.includes(classes[i].name) && classes[i].labs !== null && classes[i].term.toLowerCase() === selectedTerm){
 
             const list = document.querySelector("#edit-action");
             const listItem = document.createElement("li");
@@ -277,6 +317,24 @@ const edit = document.querySelector("#edit-action");
         }
     }
 
+if(edit){
+    
+    displayEditClasses();
+}
+
+//updates courses when changing semester
+const term = document.querySelector("#term");
+
+if(enrolled && term){
+    term.addEventListener("change", () => {
+
+        displayDropClasses();
+        displayNewClasses();
+        displaySwapClasses();
+        displayEditClasses();
+
+    });
+}
 
 //saves drop or swap or edit selection 
 const dropLink = document.querySelector("#drop-link");
