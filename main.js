@@ -576,3 +576,34 @@ if(finalGrades){
         }
     }
 }
+
+// notification bell: opens and closes the important dates panel
+const notifyButton = document.querySelector("#notify-button");
+const notifyPanel = document.querySelector("#notify-panel");
+
+const setNotifyPanel = (open) => {
+    notifyPanel.hidden = !open;
+    notifyButton.setAttribute("aria-expanded", open);
+};
+
+if(notifyButton && notifyPanel){
+
+    notifyButton.addEventListener("click", () => {
+        setNotifyPanel(notifyPanel.hidden);
+    });
+
+    //close when clicking anywhere else on the page
+    document.addEventListener("click", (event) => {
+        if(!notifyPanel.hidden && !notifyPanel.contains(event.target) && !notifyButton.contains(event.target)){
+            setNotifyPanel(false);
+        }
+    });
+
+    //close with the Escape key
+    document.addEventListener("keydown", (event) => {
+        if(event.key === "Escape" && !notifyPanel.hidden){
+            setNotifyPanel(false);
+            notifyButton.focus();
+        }
+    });
+}

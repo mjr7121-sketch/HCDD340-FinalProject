@@ -9,21 +9,79 @@
     <script src="main.js" defer></script>
 
   </head>
- <header class="site-header">
-     
+<header class="site-header">
       <nav class="primary-nav" aria-label="Main navigation">
-        <span><a href="index.html"><img src="images/home-white-icon.png" alt="home button" width="20px"></a></span>
-        <a href="#my-information">My Information</a>
-        <a href="#finances">Finances</a>
-        <a href="#advisors">Advisors</a>
-        <a href="#holds">Holds</a>
-        <a href="#to-do">To-Do</a>
-        <a class="notification" href="#notifications" aria-label="Notifications">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
+        <a class="brand" href="index.html">
+          <img src="images/psu-shield-white.png" alt="Penn State">
+          <span>LionPath</span>
         </a>
-        <span><img src="images/setting-icon-white.png" alt="settings" width="20px"></span>
-        <span><img src="images/menu-white.png" alt="settings" width="20px"></span>
+
+        <div class="nav-links">
+          <a href="#my-information">My Information</a>
+          <a href="#finances">Finances</a>
+          <a href="#advisors">Advisors</a>
+          <a href="#holds">Holds</a>
+          <a href="#to-do">To-Do</a>
+        </div>
+
+        <button class="notification" id="notify-button" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notify-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
+          <span class="notify-dot" aria-hidden="true"></span>
+        </button>
       </nav>
+
+      <div class="notify-panel" id="notify-panel" role="region" aria-label="Notifications" hidden>
+        <div class="notify-title">
+          <h2>Important dates</h2>
+          <span class="notify-count">5 dates · 3 new</span>
+        </div>
+        <ul>
+          <li>
+            <span class="notify-mark blue"></span>
+            <div><strong>Refund disbursement</strong><small>Refund sent to your account on file</small></div>
+            <time>[Date]</time>
+          </li>
+          <li>
+            <span class="notify-mark blue"></span>
+            <div><strong>Tuition payment due</strong><small>Spring 2027 bill</small></div>
+            <time>[Date]</time>
+          </li>
+          <li>
+            <span class="notify-mark orange"></span>
+            <div><strong>Final exams begin</strong><small>HCDD 411 at 2:30 PM</small></div>
+            <time>Dec 14</time>
+          </li>
+          <li>
+            <span class="notify-mark orange"></span>
+            <div><strong>Spring 2027 enrollment closes</strong><small>Last day to add classes</small></div>
+            <time>Jan 10</time>
+          </li>
+          <li>
+            <span class="notify-mark grey"></span>
+            <div><strong>Spring 2027 shopping cart closes</strong><small>Save classes for later</small></div>
+            <time>Mar 18</time>
+          </li>
+        </ul>
+
+        <div class="notify-title">
+          <h2>Announcements</h2>
+        </div>
+        <ul>
+          <li>
+            <div><strong>Winter break schedule</strong><small>Campus offices close [dates]. Plan any visits early.</small></div>
+            <time>[Date posted]</time>
+          </li>
+          <li>
+            <div><strong>Library hours during finals</strong><small>Extended hours run [dates]. Check the library site for details.</small></div>
+            <time>[Date posted]</time>
+          </li>
+          <li>
+            <div><strong>Update your contact information</strong><small>Review your phone and address in My Information.</small></div>
+            <time>[Date posted]</time>
+          </li>
+        </ul>
+        <a class="notify-all" href="#notifications">View all notifications</a>
+      </div>
     </header>
   <body>
     <main>
@@ -55,5 +113,38 @@
         </ul>
       </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <img class="footer-logo" src="images/psu-logo.png" alt="Penn State">
+
+        <div class="footer-col">
+          <h2>Office of the Registrar</h2>
+          <span>[Street address]</span>
+          <span>[City, State ZIP]</span>
+          <span>[Phone number]</span>
+          <a href="#email">[Email address]</a>
+        </div>
+
+        <div class="footer-col">
+          <h2>Help</h2>
+          <a href="#help">Help center</a>
+          <a href="#it">IT service desk</a>
+          <a href="#advisors">Contact an advisor</a>
+        </div>
+
+        <div class="footer-col">
+          <h2>Policies</h2>
+          <a href="#privacy">Privacy statement</a>
+          <a href="#accessibility">Accessibility</a>
+          <a href="#non-discrimination">Non-discrimination</a>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <span>© 2026 The Pennsylvania State University</span>
+        <span>HCDD 340 class project · not an official university site</span>
+      </div>
+    </footer>
   </body>
 </html>
