@@ -1,14 +1,14 @@
 let classes = [
-    {name: "HCDD 340", days: "MWF", time: "4:30 PM", term: "Fall", labs: null}, 
-    {name: "HCDD 411", days: "MWF", time: "10:00 AM", term: "Fall", labs: null},
-    {name: "HCDD 412", days: "TR", time: "1:30 PM", term: "Fall", labs: null},
-    {name: "HCDD 264", days: "MWF", time: "11:15 AM", term: "Fall", labs: null},
-    {name: "HCDD 364", days: "TR", time: "9:00 AM", term: "Spring", labs: null},
-    {name: "IST 210", days: "MWF", time: "12:20 PM", term: "Spring", labs: null},
-    {name: "IST 220", days: "TR", time: "10:35 AM", term: "Spring", labs: null},
-    {name: "ENGL 202C", days: "MWF", time: "2:30 PM", term: "Summer", labs: null},
-    {name: "MATH 110", days: "TR", time: "3:00 PM", term: "Summer", labs: ["001 - Monday 9:00 AM", "002 - Wednesday 2:30 PM"]},
-    {name: "PSYCH 100", days: "MWF", time: "9:05 AM", term: "Summer", labs: ["001 - Tuesday 9:00 AM", "002 - Thursday 2:30 PM"]}
+    {name: "HCDD 340", days: "MWF", time: "4:30 PM", term: "Fall", labs: null, finalExam: null, grade: "A"}, 
+    {name: "HCDD 411", days: "MWF", time: "10:00 AM", term: "Fall", labs: null, final: "12/14/2026 at 2:30 PM", grade: "A-"},
+    {name: "HCDD 412", days: "TR", time: "1:30 PM", term: "Fall", labs: null, final: "12/15/2026 at 10:30 AM", grade: "B+"},
+    {name: "HCDD 264", days: "MWF", time: "11:15 AM", term: "Fall", labs: null, finalExam: null, grade: "A"},
+    {name: "HCDD 364", days: "TR", time: "9:00 AM", term: "Spring", labs: null, final: "5/3/2027 at 3:30 PM", grade: "B"},
+    {name: "IST 210", days: "MWF", time: "12:20 PM", term: "Spring", labs: null, final: "5/1/2027 at 1:30 PM", grade: "A"},
+    {name: "IST 220", days: "TR", time: "10:35 AM", term: "Spring", labs: null, finalExam: null, grade: "B"},
+    {name: "ENGL 202C", days: "MWF", time: "2:30 PM", term: "Summer", labs: null, finalExam: null, grade: "B+"},
+    {name: "MATH 110", days: "TR", time: "3:00 PM", term: "Summer", labs: ["001 - Monday 9:00 AM", "002 - Wednesday 2:30 PM"], finalExam: null, grade: "C"},
+    {name: "PSYCH 100", days: "MWF", time: "9:05 AM", term: "Summer", labs: ["001 - Tuesday 9:00 AM", "002 - Thursday 2:30 PM"], final: "8/1/2027 at 1:30 PM", grade: "A-"}
 ];
 
 let enrolledClasses = JSON.parse(localStorage.getItem("enrolledClasses")) || [];
@@ -424,4 +424,43 @@ if(schedule){
     }
 
     schedule.appendChild(list);
+}
+
+//display final exams on home page 
+
+const finalExams = document.querySelector("#exam-list");
+
+if(finalExams){
+
+    for(let i = 0; i < classes.length; i++){
+
+        if(enrolledClasses.includes(classes[i].name) && classes[i].finalExam !== null){
+
+            const listItem = document.createElement("li");
+
+            listItem.textContent = classes[i].name + " - " + classes[i].final;
+
+            finalExams.appendChild(listItem);
+        }
+    }
+}
+
+// display course grades
+
+
+const finalGrades = document.querySelector("#grades-list");
+
+if(finalGrades){
+
+    for(let i = 0; i < classes.length; i++){
+
+        if(enrolledClasses.includes(classes[i].name) && classes[i].grade !== null){
+
+            const listItem = document.createElement("li");
+
+            listItem.textContent = classes[i].name + " - " + classes[i].grade;
+
+            finalGrades.appendChild(listItem);
+        }
+    }
 }
