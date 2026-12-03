@@ -403,7 +403,15 @@ if(schedule){
 
             const listItem = document.createElement("li");
 
-            listItem.textContent = classes[i].name + "\n" + classes[i].days + " " +  classes[i].time;
+            let courseName = document.createElement("div");
+            courseName.textContent = classes[i].name;
+            courseName.setAttribute("class", "schedule-course");
+
+            let courseTime = document.createElement("div");
+            courseTime.textContent = classes[i].days + " " + classes[i].time;
+
+            listItem.appendChild(courseName);
+            listItem.appendChild(courseTime);
 
             if(classes[i].labs !== null){
 
@@ -434,11 +442,21 @@ if(finalExams){
 
     for(let i = 0; i < classes.length; i++){
 
-        if(enrolledClasses.includes(classes[i].name) && classes[i].finalExam !== null){
+        if(enrolledClasses.includes(classes[i].name) && classes[i].final){
 
             const listItem = document.createElement("li");
+            const courseName = document.createElement("div");
+            const examDate = document.createElement("div");
 
-            listItem.textContent = classes[i].name + " - " + classes[i].final;
+            courseName.textContent = classes[i].name;
+            examDate.textContent = classes[i].final;
+
+            courseName.setAttribute("class", "exam-course");
+
+            listItem.appendChild(courseName);
+            listItem.appendChild(examDate);
+
+            finalExams.appendChild(listItem);
 
             finalExams.appendChild(listItem);
         }
@@ -458,7 +476,16 @@ if(finalGrades){
 
             const listItem = document.createElement("li");
 
-            listItem.textContent = classes[i].name + " - " + classes[i].grade;
+            const courseName = document.createElement("span");
+            const courseGrade = document.createElement("span");
+
+            courseName.textContent = classes[i].name;
+            courseGrade.textContent = classes[i].grade;
+
+            courseGrade.setAttribute("class", "course-grade");
+
+            listItem.appendChild(courseName);
+            listItem.appendChild(courseGrade);
 
             finalGrades.appendChild(listItem);
         }

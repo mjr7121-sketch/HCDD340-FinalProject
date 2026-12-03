@@ -20,6 +20,7 @@ body {
   background: var(--primary-color);
   border-bottom: 1px solid #d7d7d4;
   color: white;
+  box-shadow: 0 4px 8px #bbb;
 }
 
 .primary-nav {
@@ -95,7 +96,7 @@ body {
 
 .manage-classes {
   align-self: start;
-  border: 1px solid #777;
+  border: 1px solid #ddd;
   background: #fff;
 }
 
@@ -108,6 +109,8 @@ body {
   font-size: 17px;
   font-weight: 600;
   cursor: pointer;
+  background: var(--primary-color);
+  color: white;
 }
 
 .manage-classes summary::-webkit-details-marker {
@@ -128,30 +131,91 @@ body {
 
 .quick-link-list {
   margin-top: 32px;
-  border: 1px solid #777;
+  border: 1px solid #ddd;
   background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+  padding: 14px;
 }
 
 .quick-link-list a {
-  border-bottom: 1px solid #777;
   font-size: 16px;
+  background: var(--bg-light);
+  color: var(--primary-color);
+  border-radius: 4px;
+  margin-bottom: 6px;
 }
 
 .quick-link-list a:last-child {
   border-bottom: 0;
 }
 
+.quick-link-list a:hover {
+  background: #e3eff8;
+}
+
+.academic-links {
+  margin-top: 24px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.academic-links a {
+  color: var(--primary-color);
+  background: #e3eff8;
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.academic-links a:last-child {
+  margin-bottom: 0;
+}
+
+.academic-links a:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
 .panel {
   min-height: 560px;
-  border: 1px solid #777;
+  border: 1px solid #ddd;
   background: #fff;
+  border-radius: 6px;
+  box-shadow: 2px 4px 8px #ccc;
+}
+
+.manage-classes,
+.academic-links,
+.quick-link-list {
+  box-shadow: 2px 4px 8px #ccc;
 }
 
 .panel h1,
-.panel h2 {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 500;
+.panel h2,
+.quick-link-list h2 {
+  background: var(--primary-color);
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 12px 30px 12px 12px;
+  margin: 0 0 15px;
+  width: fit-content;
+  max-width: 100%;
+  clip-path: polygon(
+  0 0,
+  95% 0,
+  90% 100%,
+  0 100%,
+  0 0,
+  97% 0,
+  98% 0,
+  93% 100%,
+  92% 100%,
+  97% 0
+);
 }
 
 .enrollment-panel {
@@ -176,6 +240,53 @@ body {
   padding: 14px;
 }
 
+.schedule-course {
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+/*final exams and grades*/
+#exam-list,
+#grades-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#exam-list li,
+#grades-list li {
+  padding: 10px 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+.exam-course {
+  background: var(--bg-light);
+  font-weight: bold;
+  padding: 6px;
+  margin-bottom: 8px;
+}
+
+#exam-list li div:last-child {
+  padding-left: 12px;
+}
+
+#exam-list li {
+  margin-bottom: 10px;
+}
+
+/*grades*/
+#grades-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 15px;
+}
+
+.course-grade {
+  font-weight: bold;
+  color: var(--primary-color);
+  width: 60px;
+  text-align: center;
+}
 
 @media (max-width: 1024px) {
     .primary-nav {
@@ -216,4 +327,37 @@ body {
   .panel {
     min-height: 380px;
   }
+}
+
+/*table for enrollment and shopping cart */
+.panel table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.panel th,
+.panel td {
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.panel th {
+  background: var(--bg-light);
+}
+
+/* schedule */
+.schedule-panel ul {
+  list-style: none;
+  padding: 0;
+}
+
+.schedule-panel li {
+  background: var(--bg-light);
+  border-left: 4px solid var(--primary-color);
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 4px;
+  line-height: 1.6;
 }
