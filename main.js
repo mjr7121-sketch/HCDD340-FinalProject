@@ -244,7 +244,7 @@ const swapAClass = (previousClass, newClass) => {
     }
 }
 
-const swap = document.querySelector("#swap-action");
+const swap = document.querySelector("#previous-class");
 
 const displaySwapClasses = () => {
 
@@ -255,13 +255,35 @@ const displaySwapClasses = () => {
 
         if(enrolledClasses.includes(classes[i].name) && classes[i].term.toLowerCase() === selectedTerm){
         
-            swapAItem(classes[i].name);
+            const option = document.createElement("option");
+
+            option.value = classes[i].name;
+            option.textContent = classes[i].name;
+
+            swap.appendChild(option);
         }
     }
 }
 
 if(swap){
     displaySwapClasses();
+}
+
+const swapButton = document.querySelector("#swap-button");
+
+if(swapButton){
+    swapButton.addEventListener("click", () => {
+
+        if(swap.value && newClass.value && !enrolledClasses.includes(newClass.value)){
+
+            swapAClass(swap.value, newClass.value);
+
+            document.querySelector("#swap-message").textContent = "Course swapped successfully!";
+
+            displaySwapClasses();
+            displayNewClasses();
+        }
+    })
 }
 
 // edit a course
