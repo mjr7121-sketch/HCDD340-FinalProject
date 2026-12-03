@@ -3,6 +3,12 @@ let classes = [
     {name: "HCDD 411", days: "MWF", time: "10:00 AM", term: "Fall", labs: null, final: "12/14/2026 at 2:30 PM", grade: "A-"},
     {name: "HCDD 412", days: "TR", time: "1:30 PM", term: "Fall", labs: null, final: "12/15/2026 at 10:30 AM", grade: "B+"},
     {name: "HCDD 264", days: "MWF", time: "11:15 AM", term: "Fall", labs: null, finalExam: null, grade: "A"},
+    {name: "HCDD 364", days: "TR", time: "9:00 AM", term: "Fall", labs: null, final: "5/3/2027 at 3:30 PM", grade: "B"},
+    {name: "IST 210", days: "MWF", time: "12:20 PM", term: "Fall", labs: null, final: "5/1/2027 at 1:30 PM", grade: "A"},
+    {name: "IST 220", days: "TR", time: "10:35 AM", term: "Fall", labs: null, finalExam: null, grade: "B"},
+    {name: "ENGL 202C", days: "MWF", time: "2:30 PM", term: "Fall", labs: null, finalExam: null, grade: "B+"},
+    {name: "MATH 110", days: "TR", time: "3:00 PM", term: "Fall", labs: ["001 - Monday 9:00 AM", "002 - Wednesday 2:30 PM"], finalExam: null, grade: "C"},
+    {name: "PSYCH 100", days: "MWF", time: "9:05 AM", term: "Fall", labs: ["001 - Tuesday 9:00 AM", "002 - Thursday 2:30 PM"], final: "8/1/2027 at 1:30 PM", grade: "A-"},
     {name: "HCDD 364", days: "TR", time: "9:00 AM", term: "Spring", labs: null, final: "5/3/2027 at 3:30 PM", grade: "B"},
     {name: "IST 210", days: "MWF", time: "12:20 PM", term: "Spring", labs: null, final: "5/1/2027 at 1:30 PM", grade: "A"},
     {name: "IST 220", days: "TR", time: "10:35 AM", term: "Spring", labs: null, finalExam: null, grade: "B"},
@@ -220,7 +226,9 @@ const swapAItem = (text) => {
             listText.textContent = newClass.value;
 
             const message = document.createElement("p");
+
             message.textContent = "Course swapped successfully!";
+            
             listItem.appendChild(message);
 
             listBtn.textContent = "swapped";
@@ -278,7 +286,8 @@ if(swapButton){
 
             swapAClass(swap.value, newClass.value);
 
-            document.querySelector("#swap-message").textContent = "Course swapped successfully!";
+            document.querySelector("#swap-message").textContent =
+            swap.value + " was successfully swapped with " + newClass.value + ".";
 
             displaySwapClasses();
             displayNewClasses();

@@ -774,3 +774,25 @@ body {
     gap: 4px 16px;
   }
 }
+
+/* fixes drop down moving */
+#edit-action button {
+    width: 140px;
+}
+
+#edit-action select {
+    width: 240px;
+    height: 42px;
+}
+
+#edit-action li {
+    display: grid;
+    grid-template-columns: 1fr 240px 140px;
+    align-items: center;
+    gap: 16px;
+}
+
+/* fixes spacing for swap */
+#swap-section {
+    margin-top: 20px;
+}
