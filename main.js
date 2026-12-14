@@ -434,12 +434,13 @@ if(swapButton){
             swapAClass(swap.value, newClass.value);
 
             document.querySelector("#swap-message").textContent =
-            swap.value + " was successfully swapped with " + newClass.value + ".";
+                swap.value + " was successfully swapped with " +
+                newClass.value + ".";
 
             displaySwapClasses();
             displayNewClasses();
         }
-    })
+    });
 }
 
 // edit a course
