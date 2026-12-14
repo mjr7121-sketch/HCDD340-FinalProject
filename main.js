@@ -678,9 +678,7 @@ if(calendar){
     }
 }
 
-
 //display final exams on home page 
-
 const finalExams = document.querySelector("#exam-list");
 
 if(finalExams){
@@ -707,8 +705,6 @@ if(finalExams){
 }
 
 // display course grades
-
-
 const finalGrades = document.querySelector("#grades-list");
 
 if(finalGrades){

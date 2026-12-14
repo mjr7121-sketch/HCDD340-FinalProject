@@ -788,7 +788,8 @@ body {
 }
 
 /* fixes edit on mobile */
-@media (max-width: 600px) {
+@media (max-width: 600px),
+       (max-width: 1024px) and (orientation: portrait) {
 
     .class-page label {
         display: block;
@@ -823,7 +824,8 @@ body {
 }
 
 /* moved scheudle on mobile and fix mobile spacing*/
-@media (max-width: 600px) {
+@media (max-width: 600px),
+       (max-width: 1024px) and (orientation: portrait) {
 
     .dashboard {
         display: flex;
