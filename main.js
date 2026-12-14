@@ -1,35 +1,156 @@
 let classes = [
-    {name: "HCDD 340", days: "MWF", time: "4:30 PM", term: "Fall", labs: null, finalExam: null, grade: "A"}, 
-    {name: "HCDD 411", days: "MWF", time: "10:00 AM", term: "Fall", labs: null, final: "12/14/2026 at 2:30 PM", grade: "A-"},
-    {name: "HCDD 412", days: "TR", time: "1:30 PM", term: "Fall", labs: null, final: "12/15/2026 at 10:30 AM", grade: "B+"},
-    {name: "HCDD 264", days: "MWF", time: "11:15 AM", term: "Fall", labs: null, finalExam: null, grade: "A"},
-    {name: "HCDD 364", days: "TR", time: "9:00 AM", term: "Fall", labs: null, final: "5/3/2027 at 3:30 PM", grade: "B"},
-    {name: "IST 210", days: "MWF", time: "12:20 PM", term: "Fall", labs: null, final: "5/1/2027 at 1:30 PM", grade: "A"},
-    {name: "IST 220", days: "TR", time: "10:35 AM", term: "Fall", labs: null, finalExam: null, grade: "B"},
-    {name: "ENGL 202C", days: "MWF", time: "2:30 PM", term: "Fall", labs: null, finalExam: null, grade: "B+"},
-    {name: "MATH 110", days: "TR", time: "3:00 PM", term: "Fall", labs: ["001 - Monday 9:00 AM", "002 - Wednesday 2:30 PM"], finalExam: null, grade: "C"},
-    {name: "PSYCH 100", days: "MWF", time: "9:05 AM", term: "Fall", labs: ["001 - Tuesday 9:00 AM", "002 - Thursday 2:30 PM"], final: "8/1/2027 at 1:30 PM", grade: "A-"},
-    {name: "HCDD 364", days: "TR", time: "9:00 AM", term: "Spring", labs: null, final: "5/3/2027 at 3:30 PM", grade: "B"},
-    {name: "IST 210", days: "MWF", time: "12:20 PM", term: "Spring", labs: null, final: "5/1/2027 at 1:30 PM", grade: "A"},
-    {name: "IST 220", days: "TR", time: "10:35 AM", term: "Spring", labs: null, finalExam: null, grade: "B"},
-    {name: "ENGL 202C", days: "MWF", time: "2:30 PM", term: "Summer", labs: null, finalExam: null, grade: "B+"},
-    {name: "MATH 110", days: "TR", time: "3:00 PM", term: "Summer", labs: ["001 - Monday 9:00 AM", "002 - Wednesday 2:30 PM"], finalExam: null, grade: "C"},
-    {name: "PSYCH 100", days: "MWF", time: "9:05 AM", term: "Summer", labs: ["001 - Tuesday 9:00 AM", "002 - Thursday 2:30 PM"], final: "8/1/2027 at 1:30 PM", grade: "A-"}
+    //Spring 2026
+    {name: "HCDD 364", days: "TR", time: "9:00 AM", term: "Spring", year: 2026, labs: null, final: "5/3/20276 at 3:30 PM", grade: "A"},
+    {name: "IST 210", days: "MWF", time: "12:20 PM", term: "Spring", year: 2026, labs: null, final: "5/1/2026 at 1:30 PM", grade: "B"},
+    {name: "IST 220", days: "TR", time: "10:35 AM", term: "Spring", year: 2026, labs: null, final: null, grade: "A-"},
+    //Summer 2026
+    {name: "ENGL 202C", days: "MWF", time: "2:30 PM", term: "Summer", year: 2026, labs: null, final: null, grade: "A"},
+    {name: "MATH 110", days: "TR", time: "3:00 PM", term: "Summer", year: 2026, labs: ["001 - Monday 9:00 AM", "002 - Wednesday 2:30 PM"], final: null, grade: "A-"},
+    {name: "PSYCH 100", days: "MWF", time: "9:05 AM", term: "Summer", year: 2026, labs: ["001 - Tuesday 9:00 AM", "002 - Thursday 2:30 PM"], final: "8/1/2026 at 1:30 PM", grade: "A"},
+    //Fall 2026
+    {name: "HCDD 340", days: "MWF", time: "4:30 PM", term: "Fall", year: 2026, labs: null, final: null, grade: null}, 
+    {name: "HCDD 411", days: "MWF", time: "10:00 AM", term: "Fall", year: 2026,labs: null, final: "12/14/2026 at 2:30 PM", grade: null},
+    {name: "HCDD 412", days: "TR", time: "1:30 PM", term: "Fall", year: 2026,labs: null, final: "12/15/2026 at 10:30 AM", grade: null},
+    {name: "HCDD 264", days: "MWF", time: "11:15 AM", term: "Fall", year: 2026,labs: null, final: null, grade: "A"},
+    {name: "HCDD 364", days: "TR", time: "9:00 AM", term: "Fall", year: 2026,labs: null, final: "12/15/2026 at 3:30 PM", grade: null},
+    {name: "IST 210", days: "MWF", time: "12:20 PM", term: "Fall", year: 2026,labs: null, final: "12/16/2026 at 1:30 PM", grade: null},
+    {name: "IST 220", days: "TR", time: "10:35 AM", term: "Fall", year: 2026,labs: null, final: null, grade: null},
+    {name: "ENGL 202C", days: "MWF", time: "2:30 PM", term: "Fall", year: 2026,labs: null, final: null, grade: null},
+    {name: "MATH 110", days: "TR", time: "3:00 PM", term: "Fall", year: 2026,labs: ["001 - Monday 9:00 AM", "002 - Wednesday 2:30 PM"], final: null, grade: null},
+    {name: "PSYCH 100", days: "MWF", time: "9:05 AM", term: "Fall", year: 2026,labs: ["001 - Tuesday 9:00 AM", "002 - Thursday 2:30 PM"], final: "12/14/2026 at 8:00 AM", grade: null},
+    //Spring 2027
+    {name: "HCDD 364", days: "TR", time: "9:00 AM", term: "Spring", year: 2027, labs: null, final: "5/3/2027 at 3:30 PM", grade: null},
+    {name: "IST 210", days: "MWF", time: "12:20 PM", term: "Spring", year: 2027, labs: null, final: "5/1/2027 at 1:30 PM", grade: null},
+    {name: "IST 220", days: "TR", time: "10:35 AM", term: "Spring", year: 2027, labs: null, final: null, grade: null},
+    //Summer 2027
+    {name: "ENGL 202C", days: "MWF", time: "2:30 PM", term: "Summer", year: 2027, labs: null, final: null, grade: null},
+    {name: "MATH 110", days: "TR", time: "3:00 PM", term: "Summer", year: 2027, labs: ["001 - Monday 9:00 AM", "002 - Wednesday 2:30 PM"], final: null, grade: null},
+    {name: "PSYCH 100", days: "MWF", time: "9:05 AM", term: "Summer", year: 2027, labs: ["001 - Tuesday 9:00 AM", "002 - Thursday 2:30 PM"], final: "8/1/2027 at 1:30 PM", grade: null}
 ];
 
-let enrolledClasses = JSON.parse(localStorage.getItem("enrolledClasses")) || [];
+const semesters = [
+      {
+        term: "Spring",
+        year: 2026,
+        start: "01-11-2026",
+        end: "5-8-2026",
+        enrollmentStart: "10-14-2025",
+        enrollmentEnd: "01-18-2026"
+    },
+      {
+        term: "Summer",
+        year: 2026,
+        start: "05-24-2026",
+        end: "08-23-2026",
+        enrollmentStart: "4-14-2025",
+        enrollmentEnd: "05-30-2026"
+    },
+    {
+        term: "Fall",
+        year: 2026,
+        start: "08-24-2026",
+        end: "12-18-2026",
+        enrollmentStart: "4-20-2026",
+        enrollmentEnd: "08-30-2026"
+    },
+    {
+        term: "Spring",
+        year: 2027,
+        start: "01-11-2027",
+        end: "04-30-2027",
+        enrollmentStart: "10-14-2026",
+        enrollmentEnd: "01-18-2027"
+    },
+    {
+        term: "Summer",
+        year: 2027,
+        start: "05-11-2027",
+        end: "08-20-2027",
+        enrollmentStart: "04-14-2027",
+        enrollmentEnd: "05-18-2027"
+    }
+];
+
+// Gets the date
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+
+const convertDate = (date) => {
+    const parts = date.split("-");
+
+    return new Date(
+        Number(parts[2]),
+        Number(parts[0]) - 1,
+        Number(parts[1])
+    );
+};
+
+// Checks what semster the date falls into
+let currentSemester = null;
+
+for(let i = 0; i < semesters.length; i++){
+
+    const start = convertDate(semesters[i].start);
+    const end = convertDate(semesters[i].end);
+
+    if(today >= start && today <= end){
+        currentSemester = semesters[i];
+    }
+}
+
+//Past enrollment courses 
+let enrolledClasses = JSON.parse(localStorage.getItem("semesterEnrollments")) || [];
+
+//Checks if course is enrolled
+const isEnrolled = (course) => {
+
+    for(let i = 0; i < enrolledClasses.length; i++){
+
+        if(enrolledClasses[i].name === course.name &&
+           enrolledClasses[i].term === course.term &&
+           enrolledClasses[i].year === course.year){
+
+            return true;
+        }
+    }
+
+    return false;
+};
+
+// Gets selected semester form dropdown 
+const getSelectedSemester = (term) => {
+
+    let semesterIndex = 0;
+
+    for(let i = 0; i < semesters.length; i++){
+
+        if(today >= convertDate(semesters[i].start)){
+            semesterIndex = i;
+        }
+    }
+
+    for(let i = semesterIndex; i < semesters.length; i++){
+
+        if(semesters[i].term.toLowerCase() === term){
+            return semesters[i];
+        }
+    }
+
+    return null;
+};
 
 //search for a course
-
 const searchClass = (event) => {
 
+    if(event){
     event.preventDefault();
+    }
 
     const input = document.querySelector("#class-query");
 
     const className = input.value.trim().toLowerCase();
 
-    const selectedTerm = document.querySelector("#term").value;
+    const selectedTerm = getSelectedSemester(document.querySelector("#term").value);
 
     const list = document.querySelector("section ul");
     
@@ -37,9 +158,9 @@ const searchClass = (event) => {
 
     for (let i = 0; i < classes.length; i++) {
      
-        if(classes[i].name.toLowerCase().includes(className) && classes[i].term.toLowerCase() === selectedTerm){
+        if(selectedTerm && classes[i].name.toLowerCase().includes(className) && classes[i].term === selectedTerm.term && classes[i].year === selectedTerm.year){
             
-            addAListItem(classes[i].name);
+            addAListItem(classes[i]);
 
         }
         
@@ -47,10 +168,9 @@ const searchClass = (event) => {
 };
 
 //display and enroll in a class 
+const addAListItem = (course) => {
 
-const addAListItem = (text) => {
-
-    if (text.length === 0) {
+    if (!course) {
 
         return;
     }
@@ -61,17 +181,17 @@ const addAListItem = (text) => {
     const listBtn = document.createElement("button");
 
     listBtn.addEventListener("click", () =>{
-        addClass(text);
+        addClass(course);
         listBtn.textContent = "Enrolled";
         listBtn.disabled = true;
     });
 
     listItem.appendChild(listText);
-    listText.textContent = text;
+    listText.textContent = course.name;
     listItem.appendChild(listBtn);
     listBtn.textContent = "Enroll";
 
-    if(enrolledClasses.includes(text)){
+    if(isEnrolled(course)){
         listBtn.textContent = "Enrolled";
         listBtn.disabled = true;
     }
@@ -81,39 +201,65 @@ const addAListItem = (text) => {
 
 }
 
-const addClass = (className) => {
+const addClass = (course) => {
 
-    if(!enrolledClasses.includes(className)){
-        enrolledClasses.push(className);
-        localStorage.setItem("enrolledClasses", JSON.stringify(enrolledClasses));
+    if(!isEnrolled(course)){
+        enrolledClasses.push({
+            name: course.name,
+            term: course.term,
+            year: course.year
+        });
+        localStorage.setItem("semesterEnrollments", JSON.stringify(enrolledClasses));
     }
 
 };
 
+// Previous courses
+addClass({name: "HCDD 364", term: "Spring", year: 2026});
+addClass({name: "IST 210", term: "Spring", year: 2026});
+addClass({name: "MATH 110", term: "Summer", year: 2026});
+
+//link to semester drop down page
+const fallLink = document.querySelector("#fall-link");
+const springLink = document.querySelector("#spring-link");
+const summerLink = document.querySelector("#summer-link");
+
+if(fallLink && springLink && summerLink) {
+    fallLink.addEventListener("click", () => {
+    localStorage.setItem("term", "fall");
+});
+
+springLink.addEventListener("click", () => {
+    localStorage.setItem("term", "spring");
+});
+
+summerLink.addEventListener("click", () => {
+    localStorage.setItem("term", "summer");
+});
+}   
+
+const selectedTerm = document.querySelector("#term");
+
 const search = document.querySelector("#class-search");
 
 if(search){
+    
     search.addEventListener("submit", searchClass);
+    const savedTerm = localStorage.getItem("term");
 
-    const list = document.querySelector("section ul");
-    list.textContent = "";
-
-    const selectedTerm = document.querySelector("#term");
-    selectedTerm.addEventListener("change", searchClass);
-
-    for(let i = 0; i < classes.length; i++){
-        
-        if(classes[i].term.toLowerCase() === selectedTerm.value){
-            addAListItem(classes[i].name);
-        }
+    if(savedTerm){
+        selectedTerm.value = savedTerm;
     }
+
+    selectedTerm.addEventListener("change", searchClass);
+    searchClass();
 }
 
 //drop a course
 
-const deleteAListItem = (text) => {
+const deleteAListItem = (course) => {
 
-    if (text.length === 0) {
+    if (!course) {
 
         return;
     }
@@ -125,7 +271,7 @@ const deleteAListItem = (text) => {
 
 
     listItem.appendChild(listText);
-    listText.textContent = text;
+    listText.textContent = course.name;
     listItem.appendChild(listBtn);
     listBtn.textContent = "Drop Course";
     listBtn.setAttribute("class", "tufte-button primary");
@@ -137,14 +283,14 @@ const deleteAListItem = (text) => {
         let updateEnrolled = [];
 
         for(let i = 0; i < enrolledClasses.length; i++){
-            if(enrolledClasses[i] !== text){
+            if(enrolledClasses[i].name !== course.name || enrolledClasses[i].term !== course.term || enrolledClasses[i].year !== course.year){
                 updateEnrolled.push(enrolledClasses[i]);
             }
         }
 
         enrolledClasses = updateEnrolled;
 
-        localStorage.setItem("enrolledClasses", JSON.stringify(enrolledClasses));
+        localStorage.setItem("semesterEnrollments", JSON.stringify(enrolledClasses));
 
         list.removeChild(listItem);
     });
@@ -154,14 +300,14 @@ const enrolled = document.querySelector("#enrolled-list");
 
 const displayDropClasses = () => {
 
-    const selectedTerm = document.querySelector("#term").value;
+    const selectedTerm = getSelectedSemester(document.querySelector("#term").value);
 
     enrolled.textContent = "";
 
     for(let i = 0; i < classes.length; i++){
-        if(enrolledClasses.includes(classes[i].name) && classes[i].term.toLowerCase() === selectedTerm){
+        if(selectedTerm && isEnrolled(classes[i]) && classes[i].term === selectedTerm.term && classes[i].year === selectedTerm.year){
 
-            deleteAListItem(classes[i].name);
+            deleteAListItem(classes[i]);
         }
     }
 }
@@ -175,14 +321,13 @@ const newClass = document.querySelector("#new-class");
 
     const displayNewClasses = () => {
 
-        const selectedTerm = document.querySelector("#term").value;
+        const selectedTerm = getSelectedSemester(document.querySelector("#term").value);
 
         newClass.textContent = "";
 
         for(let i = 0; i < classes.length; i++){
              
-            if(classes[i].term.toLowerCase() === selectedTerm){
-
+            if(selectedTerm && classes[i].term === selectedTerm.term && classes[i].year === selectedTerm.year && !isEnrolled(classes[i])){
             const option = document.createElement("option");
 
             option.value = classes[i].name;
@@ -239,16 +384,18 @@ const swapAItem = (text) => {
 
 const swapAClass = (previousClass, newClass) => {
 
-    if(!enrolledClasses.includes(newClass)){
+    const selectedTerm = getSelectedSemester(document.querySelector("#term").value);
+
+    if(selectedTerm){
 
         for(let i = 0; i < enrolledClasses.length; i++){
 
-            if(enrolledClasses[i] === previousClass){
-                enrolledClasses[i] = newClass;
+            if (enrolledClasses[i].name === previousClass && enrolledClasses[i].term === selectedTerm.term && enrolledClasses[i].year === selectedTerm.year){
+                enrolledClasses[i].name = newClass;
             }
         }
 
-        localStorage.setItem("enrolledClasses", JSON.stringify(enrolledClasses));
+        localStorage.setItem("semesterEnrollments", JSON.stringify(enrolledClasses));
     }
 }
 
@@ -256,13 +403,13 @@ const swap = document.querySelector("#previous-class");
 
 const displaySwapClasses = () => {
 
-    const selectedTerm = document.querySelector("#term").value;
+    const selectedTerm = getSelectedSemester(document.querySelector("#term").value);
     swap.textContent = "";
 
     for(let i = 0; i < classes.length; i++){
 
-        if(enrolledClasses.includes(classes[i].name) && classes[i].term.toLowerCase() === selectedTerm){
-        
+        if(selectedTerm && isEnrolled(classes[i]) && classes[i].term === selectedTerm.term && classes[i].year === selectedTerm.year){
+            
             const option = document.createElement("option");
 
             option.value = classes[i].name;
@@ -282,7 +429,7 @@ const swapButton = document.querySelector("#swap-button");
 if(swapButton){
     swapButton.addEventListener("click", () => {
 
-        if(swap.value && newClass.value && !enrolledClasses.includes(newClass.value)){
+        if(swap.value && newClass.value){
 
             swapAClass(swap.value, newClass.value);
 
@@ -301,12 +448,12 @@ const edit = document.querySelector("#edit-action");
 
 const displayEditClasses = () => {
 
-        const selectedTerm = document.querySelector("#term").value;
+        const selectedTerm = getSelectedSemester(document.querySelector("#term").value);
         edit.textContent = "";
 
         for(let i = 0; i < classes.length; i++){
             
-            if(enrolledClasses.includes(classes[i].name) && classes[i].labs !== null && classes[i].term.toLowerCase() === selectedTerm){
+            if(selectedTerm && isEnrolled(classes[i]) && classes[i].labs !== null && classes[i].term === selectedTerm.term && classes[i].year === selectedTerm.year){
 
             const list = document.querySelector("#edit-action");
             const listItem = document.createElement("li");
@@ -324,7 +471,7 @@ const displayEditClasses = () => {
                 selectedLab.appendChild(option);   
             }
 
-            const savedLab = localStorage.getItem(classes[i].name + "lab");
+            const savedLab = localStorage.getItem(classes[i].name + classes[i].term + classes[i].year + "lab");
 
                 if(savedLab){
                     selectedLab.value = savedLab;
@@ -341,7 +488,7 @@ const displayEditClasses = () => {
 
             listBtn.addEventListener("click", () => {
 
-            localStorage.setItem(classes[i].name + "lab", selectedLab.value);
+            localStorage.setItem(classes[i].name + classes[i].term + classes[i].year + "lab", selectedLab.value);
 
             listBtn.textContent = "Saved";
 
@@ -437,7 +584,7 @@ if(schedule){
 
     for(let i = 0; i < classes.length; i++){
 
-        if(enrolledClasses.includes(classes[i].name)){
+       if(currentSemester && isEnrolled(classes[i]) && classes[i].term === currentSemester.term && classes[i].year === currentSemester.year){
 
             const listItem = document.createElement("li");
 
@@ -453,7 +600,7 @@ if(schedule){
 
             if(classes[i].labs !== null){
 
-                 const savedLab = localStorage.getItem(classes[i].name + "lab");
+                const savedLab = localStorage.getItem(classes[i].name + classes[i].term + classes[i].year + "lab");
 
                 if(savedLab){
                     listItem.textContent += "\nLab: " + savedLab;
@@ -494,15 +641,18 @@ if(calendar){
     const hourHeight = 36;     //matches --hour in styles.css
     const classLength = 50;    //minutes
 
-    const calTerm = localStorage.getItem("term") || "fall";
-    document.querySelector("#cal-term").textContent =
-        calTerm.charAt(0).toUpperCase() + calTerm.slice(1) + " classes";
+    if(currentSemester){
+        document.querySelector("#cal-term").textContent = currentSemester.term + " " + currentSemester.year + " classes";
+    }
+    else{
+        document.querySelector("#cal-term").textContent = "No current classes";
+    }
 
     let colorNumber = 0;
 
     for(let i = 0; i < classes.length; i++){
 
-        if(enrolledClasses.includes(classes[i].name) && classes[i].term.toLowerCase() === calTerm){
+        if(currentSemester && isEnrolled(classes[i]) && classes[i].term === currentSemester.term && classes[i].year === currentSemester.year) {
 
             const start = timeToHours(classes[i].time);
             const days = classes[i].days.split("");
@@ -536,7 +686,7 @@ if(finalExams){
 
     for(let i = 0; i < classes.length; i++){
 
-        if(enrolledClasses.includes(classes[i].name) && classes[i].final){
+        if(currentSemester && isEnrolled(classes[i]) && classes[i].final && classes[i].term === currentSemester.term && classes[i].year === currentSemester.year){
 
             const listItem = document.createElement("li");
             const courseName = document.createElement("div");
@@ -549,8 +699,6 @@ if(finalExams){
 
             listItem.appendChild(courseName);
             listItem.appendChild(examDate);
-
-            finalExams.appendChild(listItem);
 
             finalExams.appendChild(listItem);
         }
@@ -566,7 +714,7 @@ if(finalGrades){
 
     for(let i = 0; i < classes.length; i++){
 
-        if(enrolledClasses.includes(classes[i].name) && classes[i].grade !== null){
+        if(isEnrolled(classes[i]) && classes[i].grade !== null){
 
             const listItem = document.createElement("li");
 
