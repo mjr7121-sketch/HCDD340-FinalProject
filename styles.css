@@ -911,3 +911,39 @@ body {
         font-size: 12px;
     }
 }
+
+/* For academic records */
+.records-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.records-header h1 {
+    margin: 0;
+}
+
+#download-transcript {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+}
+
+@media (max-width: 600px), (max-width: 1024px) and (orientation: portrait) {
+    .records-header {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media print {
+    .site-header,
+    .site-footer,
+    #download-transcript {
+        display: none;
+    }
+}

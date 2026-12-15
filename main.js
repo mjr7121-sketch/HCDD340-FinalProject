@@ -9,7 +9,7 @@ let classes = [
     {name: "PSYCH 100", days: "MWF", time: "9:05 AM", term: "Summer", year: 2026, labs: ["001 - Tuesday 9:00 AM", "002 - Thursday 2:30 PM"], final: "8/1/2026 at 1:30 PM", grade: "A"},
     //Fall 2026
     {name: "HCDD 340", days: "MWF", time: "4:30 PM", term: "Fall", year: 2026, labs: null, final: null, grade: null}, 
-    {name: "HCDD 411", days: "MWF", time: "10:00 AM", term: "Fall", year: 2026,labs: null, final: "12/14/2026 at 2:30 PM", grade: null},
+    {name: "HCDD 411", days: "MWF", time: "8:00 AM", term: "Fall", year: 2026,labs: null, final: "12/14/2026 at 2:30 PM", grade: null},
     {name: "HCDD 412", days: "TR", time: "1:30 PM", term: "Fall", year: 2026,labs: null, final: "12/15/2026 at 10:30 AM", grade: null},
     {name: "HCDD 264", days: "MWF", time: "11:15 AM", term: "Fall", year: 2026,labs: null, final: null, grade: "A"},
     {name: "HCDD 364", days: "TR", time: "9:00 AM", term: "Fall", year: 2026,labs: null, final: "12/15/2026 at 3:30 PM", grade: null},
@@ -17,7 +17,7 @@ let classes = [
     {name: "IST 220", days: "TR", time: "10:35 AM", term: "Fall", year: 2026,labs: null, final: null, grade: null},
     {name: "ENGL 202C", days: "MWF", time: "2:30 PM", term: "Fall", year: 2026,labs: null, final: null, grade: null},
     {name: "MATH 110", days: "TR", time: "3:00 PM", term: "Fall", year: 2026,labs: ["001 - Monday 9:00 AM", "002 - Wednesday 2:30 PM"], final: null, grade: null},
-    {name: "PSYCH 100", days: "MWF", time: "9:05 AM", term: "Fall", year: 2026,labs: ["001 - Tuesday 9:00 AM", "002 - Thursday 2:30 PM"], final: "12/14/2026 at 8:00 AM", grade: null},
+    {name: "PSYCH 100", days: "MWF", time: "5:30 PM", term: "Fall", year: 2026,labs: ["001 - Tuesday 9:00 AM", "002 - Thursday 2:30 PM"], final: "12/14/2026 at 8:00 AM", grade: null},
     //Spring 2027
     {name: "HCDD 364", days: "TR", time: "9:00 AM", term: "Spring", year: 2027, labs: null, final: "5/3/2027 at 3:30 PM", grade: null},
     {name: "IST 210", days: "MWF", time: "12:20 PM", term: "Spring", year: 2027, labs: null, final: "5/1/2027 at 1:30 PM", grade: null},
@@ -219,7 +219,7 @@ addClass({name: "HCDD 364", term: "Spring", year: 2026});
 addClass({name: "IST 210", term: "Spring", year: 2026});
 addClass({name: "MATH 110", term: "Summer", year: 2026});
 
-//link to semester drop down page
+//Saved selected semester from the homepage
 const fallLink = document.querySelector("#fall-link");
 const springLink = document.querySelector("#spring-link");
 const summerLink = document.querySelector("#summer-link");
@@ -537,7 +537,7 @@ if(dropLink && swapLink && editLink){
     });
 }
 
-//hides drop/ swap/ edit until option is selected
+//Displays drop/ swap/ edit when selected
 const classAction = document.querySelector("#class-action");
 const enrolledList = document.querySelector("#enrolled-list");
 const swapAction = document.querySelector("#swap-section");
@@ -759,5 +759,55 @@ if(notifyButton && notifyPanel){
             setNotifyPanel(false);
             notifyButton.focus();
         }
+    });
+}
+
+//Grades displayed in academic records
+const academicRecords = document.querySelector("#academic-records");
+
+if(academicRecords){
+
+    for(let i = 0; i < semesters.length; i++){
+
+        const heading = document.createElement("h2");
+        const list = document.createElement("ul");
+
+        heading.textContent = semesters[i].term + " " + semesters[i].year;
+
+        for(let j = 0; j < classes.length; j++){
+
+            if(isEnrolled(classes[j]) &&
+               classes[j].grade !== null &&
+               classes[j].term === semesters[i].term &&
+               classes[j].year === semesters[i].year){
+
+                const listItem = document.createElement("li");
+                const courseName = document.createElement("span");
+                const courseGrade = document.createElement("span");
+
+                courseName.textContent = classes[j].name;
+                courseGrade.textContent = classes[j].grade;
+
+                courseGrade.setAttribute("class", "course-grade");
+
+                listItem.appendChild(courseName);
+                listItem.appendChild(courseGrade);
+                list.appendChild(listItem);
+            }
+        }
+
+        if(list.children.length > 0){
+            academicRecords.appendChild(heading);
+            academicRecords.appendChild(list);
+        }
+    }
+}
+
+// Allows students to print or save their transcript
+const downloadTranscript = document.querySelector("#download-transcript");
+
+    if(downloadTranscript){
+        downloadTranscript.addEventListener("click", () => {
+            window.print();
     });
 }
