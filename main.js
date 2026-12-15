@@ -811,3 +811,38 @@ const downloadTranscript = document.querySelector("#download-transcript");
             window.print();
     });
 }
+
+//To do list and checkbox
+const tasks = [
+    "Enroll in Spring 2027 courses",
+    "Review financial aid information",
+    "Update emergency contact information"
+];
+
+const todoList = document.querySelector("#todo-list");
+
+if(todoList){
+
+    for(let i = 0; i < tasks.length; i++){
+
+        const listItem = document.createElement("li");
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+
+        if(localStorage.getItem("todo-" + i) === "true"){
+            checkbox.checked = true;
+        }
+
+        checkbox.addEventListener("change", () => {
+            localStorage.setItem("todo-" + i, checkbox.checked);
+        });
+
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(tasks[i]));
+
+        listItem.appendChild(label);
+        todoList.appendChild(listItem);
+    }
+}

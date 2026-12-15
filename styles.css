@@ -947,3 +947,17 @@ body {
         display: none;
     }
 }
+
+/*For to do list*/
+#todo-list label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+#todo-list input {
+    width: 18px;
+    height: 18px;
+    accent-color: #314d64;
+}
