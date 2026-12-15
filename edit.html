@@ -13,6 +13,40 @@
 
   </head>
   <body>
+
+      <div class="notify-panel advisor-panel" id="advisor-panel" role="region" aria-label="My advisor" hidden>
+        <div class="notify-title">
+          <h2>My advisor</h2>
+        </div>
+
+        <div class="advisor-card">
+          <div class="advisor-avatar" aria-hidden="true">JR</div>
+          <div>
+            <strong>Jordan Rivera</strong>
+            <small>Academic Adviser</small>
+          </div>
+        </div>
+
+        <dl class="advisor-info">
+          <dt>Email</dt>
+          <dd><a href="mailto:jrivera@example.edu">jrivera@example.edu</a></dd>
+
+          <dt>College</dt>
+          <dd>College of Information Sciences and Technology</dd>
+
+          <dt>Major</dt>
+          <dd>Human-Centered Design and Development</dd>
+
+          <dt>Office</dt>
+          <dd>Westgate Building, Room 101</dd>
+
+          <dt>Office hours</dt>
+          <dd>Mon &amp; Wed, 1:00–3:00 PM</dd>
+        </dl>
+
+      </div>
+
+
 <header class="site-header">
       <nav class="primary-nav" aria-label="Main navigation">
         <a class="brand" href="index.html">
@@ -22,8 +56,7 @@
 
         <div class="nav-links">
           <a href="#my-information">My Information</a>
-          <a href="#advisors">Advisors</a>
-          <a href="#holds">Holds</a>
+          <button class="nav-button" id="advisor-button" type="button" aria-expanded="false" aria-controls="advisor-panel">Advisors</button>         
           <a href="to-do.html">To-Do</a>
         </div>
 

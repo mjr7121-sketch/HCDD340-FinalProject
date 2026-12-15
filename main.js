@@ -846,3 +846,59 @@ if(todoList){
         todoList.appendChild(listItem);
     }
 }
+
+// advisors button: opens and closes the advisor pop-up
+const advisorButton = document.querySelector("#advisor-button");
+const advisorPanel = document.querySelector("#advisor-panel");
+
+//puts the pop-up right under the Advisors button, kept inside the screen
+const placeAdvisorPanel = () => {
+    const header = document.querySelector(".site-header").getBoundingClientRect();
+    const button = advisorButton.getBoundingClientRect();
+    const panelWidth = advisorPanel.offsetWidth;
+
+    let left = button.left + button.width / 2 - panelWidth / 2 - header.left;
+    left = Math.max(16, Math.min(left, header.width - panelWidth - 16));
+
+    advisorPanel.style.left = left + "px";
+    advisorPanel.style.right = "auto";
+    advisorPanel.style.top = (button.bottom - header.top + 8) + "px";
+};
+
+const setAdvisorPanel = (open) => {
+    advisorPanel.hidden = !open;
+    advisorButton.setAttribute("aria-expanded", open);
+
+    if(open){
+        placeAdvisorPanel();
+    }
+};
+
+if(advisorButton && advisorPanel){
+
+    advisorButton.addEventListener("click", () => {
+        setAdvisorPanel(advisorPanel.hidden);
+    });
+
+    //keep it under the button if the window changes size
+    window.addEventListener("resize", () => {
+        if(!advisorPanel.hidden){
+            placeAdvisorPanel();
+        }
+    });
+
+    //close when clicking anywhere else on the page
+    document.addEventListener("click", (event) => {
+        if(!advisorPanel.hidden && !advisorPanel.contains(event.target) && !advisorButton.contains(event.target)){
+            setAdvisorPanel(false);
+        }
+    });
+
+    //close with the Escape key
+    document.addEventListener("keydown", (event) => {
+        if(event.key === "Escape" && !advisorPanel.hidden){
+            setAdvisorPanel(false);
+            advisorButton.focus();
+        }
+    });
+}
