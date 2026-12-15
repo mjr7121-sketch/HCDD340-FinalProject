@@ -1,6 +1,6 @@
 let classes = [
     //Spring 2026
-    {name: "HCDD 364", days: "TR", time: "9:00 AM", term: "Spring", year: 2026, labs: null, final: "5/3/20276 at 3:30 PM", grade: "A"},
+    {name: "HCDD 364", days: "TR", time: "9:00 AM", term: "Spring", year: 2026, labs: null, final: "5/3/2026 at 3:30 PM", grade: "A"},
     {name: "IST 210", days: "MWF", time: "12:20 PM", term: "Spring", year: 2026, labs: null, final: "5/1/2026 at 1:30 PM", grade: "B"},
     {name: "IST 220", days: "TR", time: "10:35 AM", term: "Spring", year: 2026, labs: null, final: null, grade: "A-"},
     //Summer 2026
