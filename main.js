@@ -85,7 +85,7 @@ const convertDate = (date) => {
     );
 };
 
-// Checks what semster the date falls into
+// Checks what semester the date falls into
 let currentSemester = null;
 
 for(let i = 0; i < semesters.length; i++){
@@ -98,7 +98,7 @@ for(let i = 0; i < semesters.length; i++){
     }
 }
 
-//Past enrollment courses 
+//Loads enrolled courses 
 let enrolledClasses = JSON.parse(localStorage.getItem("semesterEnrollments")) || [];
 
 //Checks if course is enrolled
@@ -117,7 +117,7 @@ const isEnrolled = (course) => {
     return false;
 };
 
-// Gets selected semester form dropdown 
+// Gets selected semester from dropdown 
 const getSelectedSemester = (term) => {
 
     let semesterIndex = 0;

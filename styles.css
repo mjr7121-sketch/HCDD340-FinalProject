@@ -823,7 +823,7 @@ body {
 
 }
 
-/* moved scheudle on mobile and fix mobile spacing*/
+/* moved schedule on mobile and fix mobile spacing*/
 @media (max-width: 600px),
        (max-width: 1024px) and (orientation: portrait) {
 
